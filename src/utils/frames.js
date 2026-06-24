@@ -51,6 +51,6 @@ export function getFrameIndices(isMobile) {
  * backend goes live and the frames keep resolving with no other change.
  */
 export const frameUrl = (i, isMobile) => {
-  const folder = isMobile ? 'camera-frames-mobile' : 'camera-frames-boutique'
+  const folder = isMobile ? 'camera-frames-boutique-mobile' : 'camera-frames-boutique'
   return `${import.meta.env.BASE_URL}${folder}/frame_${String(i + 1).padStart(3, '0')}.webp`
 }

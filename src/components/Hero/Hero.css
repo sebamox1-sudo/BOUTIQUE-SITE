@@ -278,9 +278,12 @@
   }
 
   .hero__title {
-    font-size: clamp(4rem, 19vw, 5.5rem);
+    /* 1. Riduciamo il valore centrale da 19vw a 15vw per farla stare nei margini */
+    font-size: clamp(3rem, 15vw, 5.5rem); 
     line-height: 0.98;
     letter-spacing: -0.02em;
+    /* 2. Questo comando vieta categoricamente al browser di spezzare la parola */
+    white-space: nowrap; 
   }
 
   .hero__subtitle {
