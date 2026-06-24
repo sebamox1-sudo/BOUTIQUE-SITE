@@ -1,0 +1,147 @@
+/* ============================================================================
+   jumboKoi — global foundation
+   Dark "sumi-e" theme, design tokens, and a minimal modern reset.
+   Component styles live next to their components (e.g. Hero.css).
+   ========================================================================== */
+
+/* --- Typography: Local Fonts --- */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/assets/fonts/subset-CormorantGaramond-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/assets/fonts/CormorantGaramond-LightItalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/assets/fonts/subset-Inter-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/assets/fonts/Inter-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* --- Palette: "Abisso Perlaceo" - Dark Luxury Haute Couture --- */
+  --color-bg: #070709; /* Nero Ossidiana - profondità marina */
+  --color-bg-deep: #030304; /* L'ombra più assoluta per i fade-out */
+  --color-ink: #F2EFE9; /* Bianco Perla / Avorio freddo */
+  --color-ink-soft: rgba(242, 239, 233, 0.65);
+  --color-gold: #D4C4A8; /* Oro Champagne */
+  
+  /* Aggiungiamo un tocco opzionale di corallo nel caso ti serva per i bottoni */
+  --color-coral: #C28B82; 
+
+  /* --- Light "Madreperla" ground (used by Philosophy onward) -----------
+     Il sito passa dall'oscuro mare profondo a una luce setosa. 
+     Manteniamo i nomi variabili originali (paper/sumi) per non rompere il CSS,
+     ma i colori ora riflettono la Seta e l'Antracite al posto della carta di riso. */
+  --color-paper: #F8F7F5; /* Seta chiara - base calda ma pulitissima */
+  --color-paper-deep: #EBE9E4; /* Riflesso Madreperla per le sezioni interne */
+  --color-sumi: #121214; /* Antracite profondissimo per i testi sulla seta */
+  --color-sumi-soft: rgba(18, 18, 20, 0.6);
+
+  /* --- Typography ---------------------------------------------------------- */
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', sans-serif;
+
+  color-scheme: dark;
+}
+
+/* --- Reset ----------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Stop iOS from auto-inflating font sizes on rotate. */
+  text-size-adjust: 100%;
+  /* Kill the grey tap flash on touch. */
+  -webkit-tap-highlight-color: transparent;
+  /* Clip horizontally at the root too. `clip` (unlike `hidden`/`auto`) never
+     creates a scroll container, so it can't make <html> scrollable and can't
+     break the Hero's `position: sticky` — it only stops the over-wide Collection
+     track and the oversized cut-out koi from leaking a horizontal scrollbar. */
+  overflow-x: clip;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* Native smooth scroll ONLY where Lenis is intentionally off (touch / phones —
+   see App.jsx), so the Footer sitemap anchors glide there too. On desktop Lenis
+   owns the scroll, this query doesn't match, and `scroll-behavior` stays out of
+   its way (the two must never both drive the scroll). */
+@media (pointer: coarse), (max-width: 767px) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+  /* Crisp text rendering on dark backgrounds. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* `clip` clips horizontally WITHOUT turning <body> into a scroll container.
+     Plain `overflow-x: hidden` would make the Y axis a scroll container too,
+     which silently breaks `position: sticky` (the hero) relative to the viewport. */
+  overflow-x: clip;
+  cursor: none;
+}
+
+img,
+picture,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-bg-deep);
+}

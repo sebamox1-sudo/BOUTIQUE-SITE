@@ -1,0 +1,339 @@
+/* ============================================================================
+   Hero — Manuela Boutique
+   A full-viewport, layered, cinematic header driven by a scroll-scrubbed frame
+   sequence. The background is a dark, moody cinematic video sequence.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+  /* Palette invertita per sfondo scuro */
+  --hero-ink: #F2EFE9; 
+  --hero-ink-soft: rgba(255, 255, 255, 0.65);
+  --hero-gold: #D4C4A8; /* Oro lusso */
+  --hero-surface: #0a0a0a; /* Sfondo nero puro */
+
+  --hero-track: 3;
+  height: 100svh;
+  background-color: var(--color-bg);
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero {
+    height: calc((1 + var(--hero-track)) * 100svh);
+  }
+}
+
+.hero__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+.hero__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--hero-surface);
+  transform-origin: center bottom;
+  will-change: transform, filter, border-radius;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  background-color: var(--hero-surface);
+  will-change: transform;
+}
+
+.hero__glass {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Glass cards trasformate in "Dark Smoked Glass" */
+.hero__glass-card {
+  position: absolute;
+  width: clamp(240px, 23vw, 330px);
+  padding: clamp(1.35rem, 1.9vw, 1.9rem) clamp(1.5rem, 2vw, 2.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: rgba(15, 15, 15, 0.45);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px -34px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.hero__glass-card--one { top: 13%; left: clamp(1.5rem, 6vw, 6rem); }
+.hero__glass-card--two { top: 41%; right: clamp(1.5rem, 5vw, 6.5rem); }
+.hero__glass-card--three { bottom: 12%; left: clamp(3rem, 13vw, 13rem); }
+
+.hero__glass-kicker {
+  font-family: var(--font-sans);
+  font-size: clamp(0.58rem, 0.8vw, 0.68rem);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--hero-gold);
+}
+
+.hero__glass-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--hero-ink);
+}
+
+.hero__glass-text {
+  font-family: var(--font-sans);
+  font-size: clamp(0.84rem, 1vw, 0.95rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--hero-ink-soft);
+}
+
+.hero__topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 4vw, 3.25rem);
+}
+
+.hero__brand {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--hero-ink);
+}
+
+.hero__meta {
+  font-family: var(--font-sans);
+  font-size: clamp(0.62rem, 0.9vw, 0.72rem);
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--hero-gold);
+}
+
+.hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  padding: 0 clamp(1.5rem, 6vw, 3rem) 0 clamp(1.5rem, 5vw, 5rem);
+}
+
+/* ALONE BIANCO RIMOSSO - Nessun ::before pseudo-element qui */
+
+.hero__eyebrow {
+  font-family: var(--font-sans);
+  font-size: clamp(0.66rem, 1vw, 0.78rem);
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--hero-gold);
+  margin-bottom: clamp(1rem, 2.4vw, 1.75rem);
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  color: var(--hero-ink);
+  margin: 0;
+}
+
+.hero__subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.05rem, 2.6vw, 1.85rem);
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  color: var(--hero-ink-soft);
+  max-width: 30ch;
+  margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+}
+
+.split { display: inline; }
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.mask__inner { display: inline-block; will-change: transform; }
+
+.hero__cue {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: clamp(1.75rem, 4vh, 3rem);
+}
+
+.hero__cue-line {
+  width: 1px;
+  height: clamp(28px, 4vh, 46px);
+  background: linear-gradient(to bottom, transparent, var(--hero-ink) 40%, transparent);
+  animation: cue-drip 3.4s ease-in-out infinite;
+  transform-origin: top;
+}
+
+.hero__cue-label {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--hero-ink);
+}
+
+@keyframes cue-drip {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.35; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ============================================================================
+   MOBILE  —  "Editorial cover" redesign  (≤ 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero__stage {
+    aspect-ratio: auto;
+  }
+
+  .hero__topbar {
+    justify-content: flex-start;
+    padding: clamp(1.1rem, 5vw, 1.6rem) clamp(1.35rem, 6vw, 1.8rem);
+  }
+
+  .hero__brand {
+    font-size: 1.18rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero__meta {
+    display: none;
+  }
+
+  .hero__content {
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+    padding: 0 clamp(1.5rem, 7vw, 2.25rem) clamp(2.75rem, 9vh, 4.25rem);
+  }
+
+  /* Sostituito l'alone bianco con una sfumatura nera drammatica per staccare il testo bianco */
+  .hero__content::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.5) 26%,
+      rgba(0, 0, 0, 0) 66%
+    );
+  }
+
+  .hero__eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    margin-bottom: clamp(0.85rem, 3vw, 1.25rem);
+  }
+
+  .hero__title {
+    font-size: clamp(4rem, 19vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__subtitle {
+    font-size: clamp(1.15rem, 4.6vw, 1.5rem);
+    line-height: 1.45;
+    max-width: 24ch;
+    margin-top: clamp(1rem, 3.5vw, 1.5rem);
+  }
+
+  /* Ombreggiatura nera (anziché bianca) per massima leggibilità su mobile */
+  .hero__eyebrow,
+  .hero__title,
+  .hero__subtitle,
+  .hero__cue-label {
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9);
+  }
+
+  .hero__cue {
+    margin-top: clamp(1.4rem, 4.5vw, 2rem);
+  }
+
+  .hero__glass-card {
+    width: min(80vw, 340px);
+    padding: 1.35rem 1.5rem;
+  }
+  .hero__glass-card--one   { top: 9%;    left: clamp(1.25rem, 6vw, 2rem); right: auto; }
+  .hero__glass-card--two   { top: 40%;   right: clamp(1.25rem, 6vw, 2rem); left: auto; }
+  .hero__glass-card--three { bottom: 9%; left: clamp(1.25rem, 6vw, 2rem); right: auto; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
+  .hero__content {
+    padding-bottom: clamp(1.25rem, 6vh, 2rem);
+  }
+  .hero__title {
+    font-size: clamp(2.5rem, 9vh, 3.75rem);
+  }
+  .hero__subtitle {
+    max-width: 40ch;
+    margin-top: 0.75rem;
+  }
+  .hero__content::before {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.6) 50%,
+      rgba(0, 0, 0, 0) 78%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mask__inner { transform: none; }
+  .hero__cue-line { animation: none; }
+  .hero__glass-card { will-change: auto; }
+}

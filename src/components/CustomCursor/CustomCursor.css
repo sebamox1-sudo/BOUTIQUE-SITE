@@ -1,0 +1,32 @@
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html,
+  html * {
+    cursor: none !important;
+  }
+}
+
+.cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  will-change: transform, opacity;
+  
+  /* Stato base: un diamante microscopico da 5px */
+  width: 5px;
+  height: 5px;
+  background: #ffffff;
+  
+  /* Transizione solo sui colori, MAI sul transform! */
+  transition: background-color 0.3s ease, border 0.3s ease;
+  border: 0px solid transparent;
+}
+
+/* Stato Hover: si svuota all'interno e diventa un anello sottile */
+.cursor__dot--hover {
+  background: transparent;
+  border: 0.5px solid #ffffff;
+}
